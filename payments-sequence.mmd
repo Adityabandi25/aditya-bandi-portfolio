@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor Student
+    participant App as ExamKo backend
+    participant Gateway as Razorpay
+    participant DB as ExamKo database
+    Student->>App: Select course
+    App->>DB: Look up price in paise
+    App->>Gateway: POST /v1/orders
+    Gateway-->>App: Gateway order ID
+    App->>DB: Save purchase and expected amount
+    App-->>Student: Open checkout for saved order
+    Student->>Gateway: Submit payment
+    alt Checkout returns
+        Student->>App: Forward checkout result
+        App->>App: Verify checkout signature
+    else Checkout closes or callback is missed
+        Gateway->>App: Send signed payment notification
+        App->>App: Verify signature and deduplicate event
+    end
+    App->>Gateway: Fetch authoritative payment
+    Gateway-->>App: Order ID, amount, currency and status
+    alt Matching capture
+        App->>DB: Record payment and insert enrollment atomically
+        DB-->>App: Existing or newly created enrollment
+        App-->>Student: Course available
+    else Authorized or confirmation missing
+        App-->>Student: Checking payment
+    else Details mismatch
+        App->>DB: Queue for finance review
+    end

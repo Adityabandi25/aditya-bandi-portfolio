@@ -11,3 +11,11 @@ Capture Rate = DIVIDE([Captures],[Attempts])
 Refund Rate = DIVIDE([Refunds],[Captures])
 
 Average Kept Order = DIVIDE([Net INR],[Captures]-[Refunds])
+
+Prior Month INR = VAR Anchor = MAX('Calendar'[Date]) RETURN IF(HASONEVALUE('Calendar'[Month]), CALCULATE([Net INR], FILTER(ALL('Calendar'), 'Calendar'[Date] > EOMONTH(Anchor, -2) && 'Calendar'[Date] <= EOMONTH(Anchor, -1))))
+
+MoM INR = VAR Prior = [Prior Month INR] RETURN IF(NOT ISBLANK(Prior), [Net INR] - Prior)
+
+MoM % = DIVIDE([MoM INR], [Prior Month INR])
+
+YTD INR = VAR Anchor = MAX('Calendar'[Date]) RETURN CALCULATE([Net INR], FILTER(ALL('Calendar'), 'Calendar'[Date] >= DATE(YEAR(Anchor), 1, 1) && 'Calendar'[Date] <= Anchor))

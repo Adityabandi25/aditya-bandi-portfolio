@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Restaurant workflow diagrams | Aditya Bandi</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.chart-scroll{overflow:auto;margin:18px 0 40px}.diagram{min-width:710px;display:grid;grid-template-columns:110px repeat(4,1fr);gap:5px;background:var(--line);padding:5px}.diagram>*{padding:12px;background:var(--sheet);margin:0}.lane{background:var(--chip);font-weight:700}.task{border-radius:10px}.event{border:2px solid var(--accent);border-radius:24px}.gate{border:2px dashed var(--accent)}.empty{opacity:.55}.part h2{font-size:38px}
+</style>
+</head>
+<body><main class="wrap">
+<nav class="top"><a href="operations.html">← Restaurant case study</a><a href="projects.html">All projects</a></nav>
+<header class="sub"><h1>Restaurant workflow diagrams</h1><p>Reconstructed swimlanes for the synthetic operating scenario. Follow the numbered sequence across lanes. Rounded activities represent tasks. Circles mark events and diamonds mark decisions.</p></header>
+<section class="part"><h2>As-Is · Shared handoff</h2><div class="chart-scroll" tabindex="0" aria-label="Current-state swimlane diagram"><div class="diagram">
+<b class="lane">Swimlane</b><b>Intake</b><b>Preparation</b><b>Handoff</b><b>Completion</b>
+<div class="lane">Customer</div><div class="event">① ○ Place order</div><div class="empty"></div><div class="empty"></div><div class="event">⑦ ◎ Collect order</div>
+<div class="lane">Front counter</div><div class="task">② Enter order → ③</div><div class="empty"></div><div class="gate">⑤ ◇ Order noticed? Yes → ⑥. No → wait and check again.</div><div class="task">⑥ Verify ticket and hand over → ⑦</div>
+<div class="lane">Kitchen</div><div class="empty"></div><div class="task">③ Prepare → ④ Put finished order aside → ⑤</div><div class="empty"></div><div class="empty"></div>
+</div></div><p>Handoff competes with other counter work. The model treats this as a hypothesis to verify during observation.</p></section>
+<section class="part"><h2>To-Be · Dedicated peak handoff</h2><div class="chart-scroll" tabindex="0" aria-label="Proposed swimlane diagram"><div class="diagram">
+<b class="lane">Swimlane</b><b>Intake</b><b>Preparation</b><b>Handoff</b><b>Completion</b>
+<div class="lane">Customer</div><div class="event">① ○ Place order</div><div class="empty"></div><div class="empty"></div><div class="event">⑦ ◎ Collect order</div>
+<div class="lane">Front counter</div><div class="task">② Enter order → ③</div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+<div class="lane">Kitchen</div><div class="empty"></div><div class="task">③ Prepare → ④ Mark ready and log time → ⑤</div><div class="empty"></div><div class="empty"></div>
+<div class="lane">Handoff lead</div><div class="empty"></div><div class="empty"></div><div class="gate">⑤ ◇ Recipient present? Yes → ⑥. No → hold, record arrival when present, and recheck.</div><div class="task">⑥ Verify order ID and log collection → ⑦</div>
+</div></div><p>Compare ready-to-collection and arrival-to-collection times. Track mean queue time and order errors to detect trade-offs.</p></section>
+</main></body></html>

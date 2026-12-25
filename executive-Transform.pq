@@ -5,4 +5,4 @@ let
     Typed = Table.TransformColumnTypes(Clean,{{"Attempt",Int64.Type},{"PricePaise",Int64.Type},{"Period",type text},{"Course",type text},{"Channel",type text},{"Status",type text}}),
     Valid = if Table.RowCount(Table.Distinct(Typed,{"Attempt"})) <> Table.RowCount(Typed) or Table.RowCount(Table.SelectRows(Typed, each [PricePaise]<=0 or not List.Contains({"Paid","Refunded","Failed"},[Status])))>0 then error "Invalid attempt, price or status" else Typed
 in
-    Valid
+    Table.AddColumn(Valid, "MonthStart", each Date.FromText([Period] & "-01", [Format="yyyy-MM-dd", Culture="en-US"]), type date)

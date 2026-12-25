@@ -1,0 +1,15 @@
+UAT-01 PASS Log chat intake
+UAT-02 PASS Route sensitive requests
+UAT-03 PASS Cite approved content
+UAT-04 PASS Escalate missing content
+UAT-05 PASS Record explicit resolution
+UAT-06 PASS Honor agent requests
+UAT-07 PASS Transfer minimal context
+UAT-08 PASS Deduplicate a retry
+UAT-09 PASS Show a pending reference
+UAT-10 PASS Record an incorrect answer
+UAT-11 PASS Include abandonment in the denominator
+UAT-12 PASS Deny report viewers case access
+UAT-13 PASS Escalate conflicting sources
+UAT-14 PASS Escalate unresolved answers
+UAT-15 PASS Recover queued handoff

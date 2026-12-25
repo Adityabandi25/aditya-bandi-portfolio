@@ -1,0 +1,20 @@
+erDiagram
+    PURCHASES ||--o{ GATEWAY_PAYMENTS : expects
+    PURCHASES ||--o| ENROLLMENTS : fulfills
+    PURCHASES {
+        text order_id PK
+        text student_id
+        text course_id
+        integer expected_paise
+        text currency
+    }
+    GATEWAY_PAYMENTS {
+        text payment_id PK
+        text order_id "May be unmatched during reconciliation"
+        text status
+        integer amount_paise
+        text currency
+    }
+    ENROLLMENTS {
+        text order_id PK,FK
+    }

@@ -1,0 +1,10 @@
+order_id,attempts,captures,enrolled,finding
+order_01,1,1,1,MATCHED
+order_02,1,1,0,CAPTURE_WITHOUT_ACCESS
+order_03,1,1,0,CAPTURE_DETAILS_MISMATCH
+order_04,1,0,0,AWAITING_CAPTURE
+order_05,2,2,0,MULTIPLE_CAPTURES
+order_06,1,0,1,ACCESS_WITHOUT_CAPTURE
+order_07,0,0,0,NO_PAYMENT
+payment_id,order_id,finding
+pay_orphan,order_unknown,UNKNOWN_ORDER
