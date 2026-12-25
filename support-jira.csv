@@ -1,0 +1,61 @@
+Issue Type,Summary,Description,Labels
+Story,CS-01 Start a conversation,"As a customer, I want a reference for my question so that I can follow up.
+
+Given a new chat, when I submit a question, then one session ID and received time are recorded.
+
+BR-01 / Must / UAT-01",support-pilot
+Story,CS-02 Classify the request,"As a support lead, I want routine help separated from sensitive requests so that only eligible questions reach AI.
+
+Given an account change request, when the message is classified, then the request skips AI and enters assisted support.
+
+BR-01 / Must / UAT-02",support-pilot
+Story,CS-03 Use approved guidance,"As a customer, I want a verifiable answer so that I can check the steps myself.
+
+Given one approved article matching the question, when the assistant answers, then it cites KB-17 and says Reports > Export > CSV.
+
+BR-02 / Must / UAT-03",support-pilot
+Story,CS-04 Withhold unsupported answers,"As a knowledge owner, I want uncertain queries escalated so that customers avoid misleading advice.
+
+Given no single valid source, when retrieval finishes, then no answer is generated and a handoff starts.
+
+BR-02 / Must / UAT-04, UAT-13",support-pilot
+Story,CS-05 Confirm resolution,"As a customer, I want a way to confirm success so that the case reflects what happened.
+
+Given an answer is visible, when I choose Resolved, then a confirmation event is saved and no ticket opens.
+
+BR-03 / Must / UAT-05",support-pilot
+Story,CS-06 Request a person,"As a customer, I want immediate access to an agent so that I can stop self-service.
+
+Given an active chat, when I request an agent, then the assistant stops and initiates a handoff.
+
+BR-03 / Must / UAT-06, UAT-14",support-pilot
+Story,CS-07 Transfer context safely,"As a agent, I want a concise case summary so that customers avoid repeating the question.
+
+Given a handoff containing contact details, when I view the ticket, then the topic, route reason and session ID appear without the raw email.
+
+BR-04 / Must / UAT-07",support-pilot
+Story,CS-08 Prevent duplicate tickets,"As a operations lead, I want safe retries so that one issue stays in one queue.
+
+Given a ticket was saved but its acknowledgement was lost, when the same handoff is retried, then one ticket remains and the original reference is returned.
+
+BR-04 / Must / UAT-08",support-pilot
+Story,CS-09 Handle service outages,"As a customer, I want an honest pending status so that I know support has yet to receive my issue.
+
+Given the ticket service is down, when I request help, then a pending reference and alternate contact appear without a success claim.
+
+BR-04 / Must / UAT-09, UAT-15",support-pilot
+Story,CS-10 Review answer quality,"As a quality analyst, I want a source-linked review record so that I can flag errors.
+
+Given a sampled reply contradicts KB-17, when I mark it incorrect, then the incorrect verdict and article version are stored for review.
+
+BR-05 / Should / UAT-10",support-pilot
+Story,CS-11 Measure confirmed resolution,"As a operations lead, I want a conservative resolution rate so that abandonment cannot inflate results.
+
+Given 10 eligible sessions including 4 confirmed and 2 abandoned, when the report refreshes, then confirmed self-service is 40% and both abandoned sessions stay in the denominator.
+
+BR-05 / Must / UAT-11",support-pilot
+Story,CS-12 Restrict reporting access,"As a security reviewer, I want role-based access so that raw case details stay private.
+
+Given an aggregate-only viewer, when the viewer opens a ticket detail link, then access is denied and no message body appears.
+
+BR-05 / Must / UAT-12",support-pilot

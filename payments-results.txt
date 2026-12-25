@@ -1,0 +1,119 @@
+newman
+
+ExamKo | Local payment acceptance tests
+
+→ Create demo order and reset fixture
+  POST http://127.0.0.1:8765/v1/orders [200 OK, 266B, 9ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Reject rupees supplied as paise
+  POST http://127.0.0.1:8765/v1/orders [400 Bad Request, 180B, 2ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Fetch captured payment fixture
+  GET http://127.0.0.1:8765/v1/payments/pay_demo01 [200 OK, 291B, 2ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Unknown payment
+  GET http://127.0.0.1:8765/v1/payments/pay_unknown [404 Not Found, 180B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Malformed JSON
+  POST http://127.0.0.1:8765/demo/reconcile [400 Bad Request, 179B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Missing currency
+  POST http://127.0.0.1:8765/demo/reconcile [400 Bad Request, 201B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Amount as text
+  POST http://127.0.0.1:8765/demo/reconcile [400 Bad Request, 201B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Wrong order
+  POST http://127.0.0.1:8765/demo/reconcile [409 Conflict, 191B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Wrong currency
+  POST http://127.0.0.1:8765/demo/reconcile [409 Conflict, 191B, 2ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Amount mismatch
+  POST http://127.0.0.1:8765/demo/reconcile [409 Conflict, 191B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Conflicting capture flag
+  POST http://127.0.0.1:8765/demo/reconcile [409 Conflict, 191B, 0µs]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Authorized only
+  POST http://127.0.0.1:8765/demo/reconcile [202 Accepted, 192B, 0µs]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Failed attempt
+  POST http://127.0.0.1:8765/demo/reconcile [200 OK, 184B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Confirmed capture
+  POST http://127.0.0.1:8765/demo/reconcile [200 OK, 186B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Duplicate confirmation
+  POST http://127.0.0.1:8765/demo/reconcile [200 OK, 194B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+→ Late authorization
+  POST http://127.0.0.1:8765/demo/reconcile [200 OK, 194B, 1ms]
+  ✓  HTTP status
+  ✓  Required JSON fields and types
+  ✓  Business outcome
+
+┌─────────────────────────┬─────────────────┬────────────────┐
+│                         │        executed │         failed │
+├─────────────────────────┼─────────────────┼────────────────┤
+│              iterations │               1 │              0 │
+├─────────────────────────┼─────────────────┼────────────────┤
+│                requests │              16 │              0 │
+├─────────────────────────┼─────────────────┼────────────────┤
+│            test-scripts │              16 │              0 │
+├─────────────────────────┼─────────────────┼────────────────┤
+│      prerequest-scripts │               0 │              0 │
+├─────────────────────────┼─────────────────┼────────────────┤
+│              assertions │              48 │              0 │
+├─────────────────────────┴─────────────────┴────────────────┤
+│ total run duration: 214ms                                  │
+├────────────────────────────────────────────────────────────┤
+│ total data received: 817B (approx)                         │
+├────────────────────────────────────────────────────────────┤
+│ average response time: 1ms [min: 1ms, max: 9ms, s.d.: 2ms] │
+└────────────────────────────────────────────────────────────┘

@@ -1,0 +1,13 @@
+Attempts = COUNTROWS(Payments)
+
+Captures = COALESCE(CALCULATE([Attempts], Payments[Status] <> "Failed"),0)
+
+Refunds = COALESCE(CALCULATE([Attempts], Payments[Status] = "Refunded"),0)
+
+Net INR = COALESCE(CALCULATE(SUM(Payments[PricePaise]), Payments[Status] = "Paid"),0) / 100
+
+Capture Rate = DIVIDE([Captures],[Attempts])
+
+Refund Rate = DIVIDE([Refunds],[Captures])
+
+Average Kept Order = DIVIDE([Net INR],[Captures]-[Refunds])
